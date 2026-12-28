@@ -104,3 +104,7 @@ Python 3 (standard library only) is required for the scripts in `tools/`.
 - [Architecture](docs/architecture.md)
 - [ISA and Micro-Step Specification](docs/isa.md)
 - [Instruction Reference](docs/instructions.md)
+
+## License
+
+Released under the MIT License.
