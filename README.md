@@ -76,7 +76,8 @@ tools/
     defs.asm             Shared MMIO, RAM layout, and syscall definitions
     monitor.asm          Bootable ROM monitor and SWI syscall kernel
     monitor.hex          Assembled ROM monitor image (2815 bytes)
-    tests/               Hardware and emulator verification programs (test_*.asm / .hex)
+    lib/                 Reusable assembly runtime library
+    tests/               Hardware, emulator, and library verification programs
 ```
 
 ## Quick Start
