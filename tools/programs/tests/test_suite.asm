@@ -1,4 +1,4 @@
-.include "defs.asm"
+.include "../defs.asm"
 
 .org 0x0000
     JMP start

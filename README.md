@@ -76,7 +76,7 @@ tools/
     defs.asm             Shared MMIO, RAM layout, and syscall definitions
     monitor.asm          Bootable ROM monitor and SWI syscall kernel
     monitor.hex          Assembled ROM monitor image (2815 bytes)
-    test_*.asm / .hex    Hardware and emulator verification programs
+    tests/               Hardware and emulator verification programs (test_*.asm / .hex)
 ```
 
 ## Quick Start
@@ -86,9 +86,9 @@ Python 3 (standard library only) is required for the scripts in `tools/`.
 | Command | Purpose |
 | --- | --- |
 | `py tools/emu.py tools/programs/monitor.asm -i` | Run the bootable ROM monitor interactively (`Ctrl+P` IRQ pulse, `Ctrl+B` debugger, `Ctrl+Q` quit) |
-| `py tools/emu.py tools/programs/test_suite.asm -i` | Run the full test suite (`Ctrl+P` to pulse `IRQ` when prompted) |
-| `py tools/emu.py tools/programs/test_addressing.asm --regs --dump 0x4001:1` | Run a single test with final registers and RAM dump |
-| `py tools/emu.py tools/programs/test_interrupts.asm -d` | Step through a program in the interactive debugger |
+| `py tools/emu.py tools/programs/tests/test_suite.asm -i` | Run the full test suite (`Ctrl+P` to pulse `IRQ` when prompted) |
+| `py tools/emu.py tools/programs/tests/test_addressing.asm --regs --dump 0x4001:1` | Run a single test with final registers and RAM dump |
+| `py tools/emu.py tools/programs/tests/test_interrupts.asm -d` | Step through a program in the interactive debugger |
 | `py tools/asm.py tools/programs/monitor.asm -o tools/programs/monitor.hex` | Assemble a program to a Logisim `v2.0 raw` hex image |
 | `py tools/gen_microcode.py` | Regenerate and validate the 5 microcode ROM images |
 
@@ -96,7 +96,7 @@ Python 3 (standard library only) is required for the scripts in `tools/`.
 
 1. Open `zenith.circ` in Logisim-evolution 5.1.0.
 2. In `ControlUnit`, load `tools/microcode/ucode_rom0.hex` through `ucode_rom4.hex` into `ROM0` through `ROM4`.
-3. In `EEPROM_28C256`, load `tools/programs/monitor.hex` (or any assembled `tools/programs/test_*.hex`).
+3. In `EEPROM_28C256`, load `tools/programs/monitor.hex` (or any assembled `tools/programs/tests/test_*.hex`).
 4. In `main`, pulse `RESET` and enable the clock. For `monitor.hex`, type `h` into the `Keyboard` component for the command list.
 
 ## Documentation
